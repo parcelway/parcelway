@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Track a Shipment | ParcelWay</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="top-strip"><div class="container top-inner"><span>Shipping that keeps you moving.</span><a href="admin.html">Shipment management</a></div></div>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="ParcelWay home"><span class="brand-mark">P</span><span>PARCEL<span class="brand-gold">WAY</span></span></a>
+      <nav class="main-nav"><a class="active" href="index.html">Track</a><a href="#services">Shipping</a><a href="#support">Support</a></nav>
+      <a class="header-cta" href="#track">Track a package <span>→</span></a>
+      <button class="menu-toggle" aria-label="Open menu" onclick="document.querySelector('.main-nav').classList.toggle('open')">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-content">
+        <div class="eyebrow"><span></span> SHIPMENT VISIBILITY</div>
+        <h1>Where is your<br><em>package?</em></h1>
+        <p>Stay informed every step of the way. Enter your tracking number to see the latest shipment updates.</p>
+        <div class="track-panel" id="track">
+          <label for="trackingNumber">TRACKING NUMBER</label>
+          <div class="track-input-row">
+            <input id="trackingNumber" type="text" placeholder="Enter your tracking number" autocomplete="off">
+            <button id="trackButton">Track <span>→</span></button>
+          </div>
+          <div class="track-help">Enter the tracking number provided by the sender.</div>
+          <div id="lookupMessage" class="lookup-message" aria-live="polite"></div>
+        </div>
+      </div>
+      <div class="hero-decoration"><div class="circle circle-one"></div><div class="circle circle-two"></div><div class="route-line"></div></div>
+    </section>
+
+    <section class="results-section container" id="results" hidden>
+      <div class="section-heading"><div><div class="eyebrow"><span></span> TRACKING DETAILS</div><h2>Shipment overview</h2></div><button class="text-button" id="trackAnother">Track another package ↗</button></div>
+      <div id="shipmentResult"></div>
+    </section>
+
+    <section class="features container" id="services">
+      <div class="feature"><div class="feature-icon">⌖</div><h3>Real-time visibility</h3><p>Follow your shipment's progress from collection to delivery.</p></div>
+      <div class="feature"><div class="feature-icon">▤</div><h3>Clear updates</h3><p>View important milestones and the latest shipment information.</p></div>
+      <div class="feature"><div class="feature-icon">✓</div><h3>Delivery confidence</h3><p>Know what to expect with helpful status and destination details.</p></div>
+    </section>
+  </main>
+
+  <footer id="support"><div class="container footer-inner"><a class="brand footer-brand" href="index.html"><span class="brand-mark">P</span><span>PARCEL<span class="brand-gold">WAY</span></span></a><span>Moving your world forward.</span><span>© <span id="year"></span> ParcelWay Logistics</span></div></footer>
+  <script src="js/data.js"></script>
+  <script src="js/tracking.js"></script>
+</body>
+</html>
