@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shipment Management | ParcelWay</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="admin-body">
+  <div class="top-strip"><div class="container top-inner"><span>ParcelWay Logistics</span><a href="index.html">← Back to tracking</a></div></div>
+  <header class="site-header"><div class="container header-inner"><a class="brand" href="index.html"><span class="brand-mark">P</span><span>PARCEL<span class="brand-gold">WAY</span></span></a><div class="admin-label">SHIPMENT MANAGEMENT</div></div></header>
+  <main class="container admin-main">
+    <div class="section-heading"><div><div class="eyebrow"><span></span> OPERATIONS</div><h1>Manage shipments</h1><p class="muted">Register packages and keep shipment information up to date.</p></div><div class="count-card"><strong id="shipmentCount">0</strong><span>SHIPMENTS</span></div></div>
+    <div class="admin-grid">
+      <section class="panel">
+        <div class="panel-heading"><h2 id="formTitle">Register a shipment</h2><span class="panel-symbol">＋</span></div>
+        <form id="shipmentForm">
+          <input type="hidden" id="editingId">
+          <div class="form-grid">
+            <div class="field"><label for="trackingId">TRACKING ID (YOU CHOOSE)</label><input id="trackingId" required placeholder="e.g. PWX83920471"></div>
+            <div class="field"><label for="sender">SENDER NAME</label><input id="sender" required placeholder="Sender's full name"></div>
+            <div class="field"><label for="recipient">RECIPIENT NAME</label><input id="recipient" required placeholder="Recipient's full name"></div>
+            <div class="field"><label for="origin">ORIGIN</label><input id="origin" required placeholder="City, State / Country"></div>
+            <div class="field"><label for="destination">DESTINATION</label><input id="destination" required placeholder="City, State / Country"></div>
+            <div class="field"><label for="dispatchDate">SHIPMENT DATE</label><input id="dispatchDate" type="date" required></div>
+            <div class="field"><label for="estimatedDate">ESTIMATED DELIVERY</label><input id="estimatedDate" type="date"></div>
+            <div class="field"><label for="packageDescription">PACKAGE DESCRIPTION</label><input id="packageDescription" placeholder="e.g. Shoes, documents, electronics"></div>
+            <div class="field"><label for="packageType">SHIPMENT TYPE</label><select id="packageType"><option value="">Select type</option><option>Parcel</option><option>Document</option><option>Fragile goods</option><option>Electronics</option><option>Clothing</option><option>Food items</option><option>Other</option></select></div>
+            <div class="field"><label for="weight">WEIGHT (KG)</label><input id="weight" type="number" min="0" step="0.01" placeholder="e.g. 2.5"></div>
+            <div class="field"><label for="quantity">NUMBER OF ITEMS</label><input id="quantity" type="number" min="1" step="1" placeholder="e.g. 1"></div>
+            <div class="field"><label for="senderAddress">SENDER ADDRESS</label><input id="senderAddress" placeholder="Full pickup address"></div>
+            <div class="field"><label for="recipientAddress">RECIPIENT ADDRESS</label><input id="recipientAddress" placeholder="Full delivery address"></div>
+          </div>
+          <button class="primary-button full-button" type="submit" id="saveShipment">Create shipment <span>→</span></button>
+          <button class="text-button cancel-edit" type="button" id="cancelEdit" hidden>Cancel editing</button>
+        </form>
+        <div class="generated-id" id="generatedId" hidden></div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-heading"><h2>Update shipment status</h2><span class="panel-symbol">↻</span></div>
+        <form id="updateForm">
+          <div class="field"><label for="updateTracking">TRACKING NUMBER</label><input id="updateTracking" required placeholder="e.g. PW-2026-000001"></div>
+          <div class="field"><label for="status">CURRENT STATUS</label><select id="status" required></select></div>
+          <div class="field"><label for="currentLocation">CURRENT LOCATION</label><input id="currentLocation" required placeholder="City, State / Country"></div>
+          <div class="field progress-control"><label for="progressPosition">TRACKING LINE POSITION <strong id="progressValue">0%</strong></label><input id="progressPosition" type="range" min="0" max="100" step="1" value="0"><small>Move the slider to set exactly how far the blue line should extend.</small></div>
+          <div class="field"><label for="statusNote">UPDATE NOTE</label><textarea id="statusNote" rows="3" placeholder="Add a short shipment update"></textarea></div>
+          <button class="primary-button full-button" type="submit">Save update <span>→</span></button>
+          <div id="updateMessage" class="form-message" aria-live="polite"></div>
+        </form>
+      </section>
+    </div>
+
+    <section class="panel shipment-list-panel">
+      <div class="panel-heading"><div><h2>All shipments</h2><p class="muted">Select a shipment to edit or remove it.</p></div><span class="panel-symbol">▤</span></div>
+      <div class="table-wrap"><table><thead><tr><th>TRACKING NUMBER</th><th>RECIPIENT</th><th>DESTINATION</th><th>STATUS</th><th>ACTIONS</th></tr></thead><tbody id="shipmentRows"></tbody></table></div>
+      <div class="empty-state" id="emptyState">No shipments have been registered yet.</div>
+    </section>
+  </main>
+  <footer><div class="container footer-inner"><span>ParcelWay Logistics</span><a href="index.html">Open tracking page →</a></div></footer>
+  <script src="js/data.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>
