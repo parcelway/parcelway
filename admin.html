@@ -8,9 +8,22 @@
 </head>
 <body class="admin-body">
   <div class="top-strip"><div class="container top-inner"><span>ParcelWay Logistics</span><a href="index.html">← Back to tracking</a></div></div>
-  <header class="site-header"><div class="container header-inner"><a class="brand" href="index.html"><span class="brand-mark">P</span><span>PARCEL<span class="brand-gold">WAY</span></span></a><div class="admin-label">SHIPMENT MANAGEMENT</div></div></header>
-  <main class="container admin-main">
+  <header class="site-header"><div class="container header-inner"><a class="brand" href="index.html"><span class="brand-mark">P</span><span>PARCEL<span class="brand-gold">WAY</span></span></a><div class="admin-label">SHIPMENT MANAGEMENT <button type="button" id="logoutButton" class="text-button" hidden>Sign out</button></div></div></header>
+  <section class="container admin-main" id="loginPanel">
+    <section class="panel" style="max-width:480px;margin:48px auto;">
+      <div class="panel-heading"><h2>Admin sign in</h2><span class="panel-symbol">&#128274;</span></div>
+      <p class="muted">Sign in with your ParcelWay administrator account to manage shipments.</p>
+      <form id="loginForm">
+        <div class="field"><label for="loginEmail">EMAIL ADDRESS</label><input id="loginEmail" type="email" autocomplete="username" required placeholder="Admin email"></div>
+        <div class="field"><label for="loginPassword">PASSWORD</label><input id="loginPassword" type="password" autocomplete="current-password" required placeholder="Password"></div>
+        <button class="primary-button full-button" id="loginButton" type="submit">Sign in</button>
+        <div id="loginMessage" class="form-message" aria-live="polite" hidden></div>
+      </form>
+    </section>
+  </section>
+  <main class="container admin-main" id="adminApp" hidden>
     <div class="section-heading"><div><div class="eyebrow"><span></span> OPERATIONS</div><h1>Manage shipments</h1><p class="muted">Register packages and keep shipment information up to date.</p></div><div class="count-card"><strong id="shipmentCount">0</strong><span>SHIPMENTS</span></div></div>
+    <div id="dashboardMessage" class="form-message" aria-live="polite" hidden></div>
     <div class="admin-grid">
       <section class="panel">
         <div class="panel-heading"><h2 id="formTitle">Register a shipment</h2><span class="panel-symbol">＋</span></div>
@@ -58,6 +71,8 @@
     </section>
   </main>
   <footer><div class="container footer-inner"><span>ParcelWay Logistics</span><a href="index.html">Open tracking page →</a></div></footer>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/supabase-config.js"></script>
   <script src="js/data.js"></script>
   <script src="js/admin.js"></script>
 </body>
